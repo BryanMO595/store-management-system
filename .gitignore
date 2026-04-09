@@ -116,6 +116,24 @@ dist
 # DynamoDB Local files
 .dynamodb/
 
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea
+
+# Backend / Frontend
+backend/node_modules/
+frontend/node_modules/
+backend/dist/
+frontend/dist
+
+# Misc
+*.tmp
+*.temp
+
 # Firebase cache directory
 .firebase/
 
