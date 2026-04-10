@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: store_management_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: store_management
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Ingenieria18!
+    ports:
+      - "5432:5432"
+    volumes:
+      - store_management_pgdata:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: store_management_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@store.com
+      PGADMIN_DEFAULT_PASSWORD: admin123!
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    volumes:
+      - store_management_pgadmin_data:/var/lib/pgadmin
+
+  volumes:
+    store_management_pgdata:
+    store_management_pgadmin_data:
+    
